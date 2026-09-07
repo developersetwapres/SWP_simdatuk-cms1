@@ -731,6 +731,10 @@ const ExportEmployeeComponent = ({
       return response?.grade_name || '-'
     }
 
+    if (label === 'Program Studi') {
+      return response?.study_program || '-'
+    }
+
     if (label === 'TMT Golongan') {
       return response?.grade_effective_date || '-'
     }
