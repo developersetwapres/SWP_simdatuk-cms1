@@ -53,6 +53,7 @@ const InitValue = {
   grade: null,
   positionDescription: null,
   education: null,
+  studyPrograms: null,
   gender: null,
   minAge: null,
   maxAge: null,
@@ -175,6 +176,11 @@ const ExportEmployeeComponent = ({
           {
             name: 'isEducation',
             label: 'Pendidikan Terakhir',
+            permissionID: null
+          },
+          {
+            name: 'isStudyProgram',
+            label: 'Program Studi',
             permissionID: null
           },
           { name: 'isGradeDate', label: 'TMT Golongan', permissionID: null },
@@ -338,6 +344,8 @@ const ExportEmployeeComponent = ({
   const convertKeyToPayload = (key) => {
     if (key === 'employeeType') return 'employee_type'
 
+    if (key === 'studyPrograms') return 'study_programs'
+
     if (key === 'echelon') return 'echelons'
 
     if (key === 'grade') return 'grades'
@@ -423,6 +431,8 @@ const ExportEmployeeComponent = ({
 
   const getIDsByType = (key, value) => {
     if (key === 'assessmentPeriod' || key === 'retirementLimitAge') return value
+
+    if (key === 'studyPrograms') return value
 
     if (key === 'deputy') {
       const databaseIDStart = 37
@@ -530,13 +540,14 @@ const ExportEmployeeComponent = ({
       creditPeriods: periodCreditsOptions,
       organizationalPerformances: ratingOrganizationOptions,
       employeeStatuses: employeeStatusOptions,
+      studyPrograms: exportEmployeeData?.studyPrograms || [],
       echelons: echelon?.options?.map((e) => e?.name) || [],
       grades: grade?.options?.map((e) => e?.name + ' ' + e?.code) || [],
       // Only For Response
       employeeStatusOptions: employeeStatusOptions,
       religionOptions: religionOptions
     }
-  }, [echelon])
+  }, [echelon, grade, exportEmployeeData?.studyPrograms])
 
   const getFileName = (type) => {
     const dateNow = dateTimeFormat(new Date())?.replace(' ', '_')
@@ -1040,6 +1051,20 @@ const ExportEmployeeComponent = ({
                     value={values?.education || []}
                     onChange={(val) => {
                       setFieldValue('education', val || [], false)
+                    }}
+                  />
+                </Grid>
+
+                <Grid item xs={6}>
+                  <Autocomplete
+                    options={options?.studyPrograms}
+                    name='studyPrograms'
+                    placeholder='Pilih Program Studi'
+                    multiple={true}
+                    label='Program Studi'
+                    value={values?.studyPrograms || []}
+                    onChange={(val) => {
+                      setFieldValue('studyPrograms', val || [], false)
                     }}
                   />
                 </Grid>

@@ -1,4 +1,4 @@
-import { post } from '@/utils/interceptors'
+import { get, post } from '@/utils/interceptors'
 
 const basePath = '/export/employees'
 
@@ -23,6 +23,15 @@ export const exportEmployeesAction = (payload) => {
  */
 export const exportEmployeesPreviewAction = (payload) => {
   return post('/export/preview', payload)
+}
+
+/**
+ * Get study-program options used by employee export filters.
+ *
+ * @returns
+ */
+export const getStudyProgramsAction = () => {
+  return get('/export/study-programs')
 }
 
 /**

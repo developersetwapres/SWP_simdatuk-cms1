@@ -73,11 +73,11 @@ const nextConfig = {
       {
         key: 'Cache-Control',
         value: 'no-store, no-cache, must-revalidate'
-      },
-      {
-        key: 'Content-Security-Policy',
-        value: ContentSecurityPolicy.replace(/\s{2,}/g, ' ').trim()
       }
+      // {
+      //   key: 'Content-Security-Policy',
+      //   value: ContentSecurityPolicy.replace(/\s{2,}/g, ' ').trim()
+      // }
     ]
 
     return [

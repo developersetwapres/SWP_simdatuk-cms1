@@ -7,6 +7,9 @@ import {
   EXPORT_EMPLOYEES_SUCCESS,
   EXPORT_EMPLOYEES_REQUESTED,
   EXPORT_EMPLOYEES_PREVIEW_FAILED,
+  GET_STUDY_PROGRAMS_REQUESTED,
+  GET_STUDY_PROGRAMS_SUCCESS,
+  GET_STUDY_PROGRAMS_FAILED,
   EXPORT_EMPLOYEES_PREVIEW_SUCCESS,
   EXPORT_EMPLOYEES_PREVIEW_REQUESTED,
   CLEAR_EXPORT_EMPLOYEE_DETAIL_STATE,
@@ -19,12 +22,31 @@ const initialState = {
   error: null,
   detail: null,
   employees: null,
-  preview: null
+  preview: null,
+  studyPrograms: []
 }
 export const exportEmployeeData = (state = initialState, action) => {
   const payload = action?.payload
 
   switch (action.type) {
+    // STUDY PROGRAM OPTIONS
+    case GET_STUDY_PROGRAMS_REQUESTED:
+      return {
+        ...state,
+        loading: true
+      }
+    case GET_STUDY_PROGRAMS_SUCCESS:
+      return {
+        ...state,
+        loading: false,
+        studyPrograms: payload?.data || []
+      }
+    case GET_STUDY_PROGRAMS_FAILED:
+      return {
+        ...state,
+        loading: false,
+        error: payload
+      }
     // DETAIL
     case EXPORT_EMPLOYEE_DETAIL_REQUESTED:
       return {

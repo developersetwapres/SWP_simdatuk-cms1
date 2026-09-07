@@ -11,6 +11,7 @@ export default connect(
   mapActions(
     'getEchelonsOptions',
     'getGradesOptions',
+    'getStudyPrograms',
     'exportEmployees',
     'exportEmployeesPreview',
     'clearExportEmployeesState',
@@ -24,6 +25,7 @@ export default connect(
       exportEmployeeData: PropTypes.object,
       getEchelonsOptions: PropTypes.func,
       getGradesOptions: PropTypes.func,
+      getStudyPrograms: PropTypes.func,
       exportEmployees: PropTypes.func,
       exportEmployeesPreview: PropTypes.func,
       clearExportEmployeesState: PropTypes.func,
@@ -55,6 +57,7 @@ export default connect(
     fetchMasterData(queries) {
       this.props.getEchelonsOptions(queries)
       this.props.getGradesOptions(queries)
+      this.props.getStudyPrograms()
     }
 
     onPaginationChange(page, filter) {

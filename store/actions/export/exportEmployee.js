@@ -4,7 +4,8 @@ import {
   CLEAR_EXPORT_EMPLOYEES_PREVIEW_STATE,
   EXPORT_EMPLOYEE_DETAIL_REQUESTED,
   EXPORT_EMPLOYEES_REQUESTED,
-  EXPORT_EMPLOYEES_PREVIEW_REQUESTED
+  EXPORT_EMPLOYEES_PREVIEW_REQUESTED,
+  GET_STUDY_PROGRAMS_REQUESTED
 } from '../../constants'
 
 /**
@@ -27,6 +28,15 @@ export const exportEmployees = (payload) => ({
 export const exportEmployeesPreview = (payload) => ({
   type: EXPORT_EMPLOYEES_PREVIEW_REQUESTED,
   payload
+})
+
+/**
+ * Get study-program options used by employee export filters.
+ *
+ * @returns
+ */
+export const getStudyPrograms = () => ({
+  type: GET_STUDY_PROGRAMS_REQUESTED
 })
 
 /**

@@ -15,13 +15,40 @@ import {
   EXPORT_EMPLOYEES_PREVIEW_REQUESTED,
   EXPORT_EMPLOYEES_PREVIEW_SUCCESS,
   EXPORT_EMPLOYEES_PREVIEW_FAILED,
+  GET_STUDY_PROGRAMS_REQUESTED,
+  GET_STUDY_PROGRAMS_SUCCESS,
+  GET_STUDY_PROGRAMS_FAILED,
   SET_MODAL
 } from '../../constants'
 import {
   exportEmployeeDetailAction,
   exportEmployeesAction,
-  exportEmployeesPreviewAction
+  exportEmployeesPreviewAction,
+  getStudyProgramsAction
 } from '../action/export/exportEmployeeAction'
+
+/**
+ * Get study-program options used by employee export filters.
+ *
+ * @returns
+ */
+function* getStudyPrograms() {
+  try {
+    const res = yield call(getStudyProgramsAction)
+
+    yield put({
+      type: GET_STUDY_PROGRAMS_SUCCESS,
+      payload: res?.data
+    })
+  } catch (err) {
+    const errors = err?.data
+
+    yield put({
+      type: GET_STUDY_PROGRAMS_FAILED,
+      payload: errors
+    })
+  }
+}
 
 /**
  * Export Employees
@@ -138,6 +165,7 @@ function* exportEmployeeDetail(action) {
 }
 
 function* exportEmployeeSaga() {
+  yield takeEvery(GET_STUDY_PROGRAMS_REQUESTED, getStudyPrograms)
   yield takeEvery(EXPORT_EMPLOYEES_REQUESTED, exportEmployees)
   yield takeEvery(EXPORT_EMPLOYEES_PREVIEW_REQUESTED, exportEmployeesPreview)
   yield takeEvery(EXPORT_EMPLOYEE_DETAIL_REQUESTED, exportEmployeeDetail)
