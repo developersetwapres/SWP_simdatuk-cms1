@@ -5,16 +5,13 @@ FROM node:20.11.1
 WORKDIR /app
 
 # Copy package.json and package-lock.json (if available)
-COPY package*.json ./
+COPY src/package*.json ./
 
 # Install dependencies
 RUN npm install
 
 # Copy the rest of the application code
-COPY . .
-
-# Copy env file
-COPY ./config/.env .env
+COPY src/ .
 
 # Build the Next.js application
 RUN npm run build
